@@ -718,10 +718,17 @@ export const PromptInput: Component<PromptInputProps> = (props) => {
 
   const createPill = (part: FileAttachmentPart | AgentPart) => {
     const pill = document.createElement("span")
-    pill.textContent = part.content
     pill.setAttribute("data-type", part.type)
-    if (part.type === "file") pill.setAttribute("data-path", part.path)
-    if (part.type === "agent") pill.setAttribute("data-name", part.name)
+
+    if (part.type === "file") {
+      pill.setAttribute("data-path", part.path)
+      pill.textContent = part.path
+    }else {
+      pill.textContent = part.content
+    }
+    if (part.type === "agent") {
+      pill.setAttribute("data-name", part.name)
+    }
     pill.setAttribute("contenteditable", "false")
     pill.style.userSelect = "text"
     pill.style.cursor = "default"
